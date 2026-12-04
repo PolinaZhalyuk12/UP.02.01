@@ -34,6 +34,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Images\icon.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -153,6 +156,19 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Images\icon.ico" />
+    <Resource Include="Images\icon.png" />
+    <Resource Include="Images\picture.png" />
+    <Resource Include="Images\products\1.jpg" />
+    <Resource Include="Images\products\10.jpg" />
+    <Resource Include="Images\products\2.jpg" />
+    <Resource Include="Images\products\3.jpg" />
+    <Resource Include="Images\products\4.jpg" />
+    <Resource Include="Images\products\5.jpg" />
+    <Resource Include="Images\products\6.jpg" />
+    <Resource Include="Images\products\7.jpg" />
+    <Resource Include="Images\products\8.jpg" />
+    <Resource Include="Images\products\9.jpg" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>Model1.Context.cs</LastGenOutput>
