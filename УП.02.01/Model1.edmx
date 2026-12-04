@@ -521,7 +521,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="BikeDriveEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="BikeDriveEntities1" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Categories" EntityType="Self.Categories" />
           <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers" />
           <EntitySet Name="OrderItems" EntityType="Self.OrderItems" />
@@ -579,7 +579,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище BikeDriveModelContainer" CdmEntityContainer="BikeDriveEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище BikeDriveModelContainer" CdmEntityContainer="BikeDriveEntities1">
           <EntitySetMapping Name="Categories">
             <EntityTypeMapping TypeName="BikeDriveModel.Categories">
               <MappingFragment StoreEntitySet="Categories">
