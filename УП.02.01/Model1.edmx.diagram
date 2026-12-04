@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="fc44605afdd24e889b0cc47f2523f65a" Name="Diagram1">
+        <EntityTypeShape EntityType="BikeDriveModel.Categories" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.OrderItems" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.Orders" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.PickupPoints" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.Roles" Width="1.5" PointX="1.5" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.Suppliers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.Units" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikeDriveModel.Users" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <AssociationConnector Association="BikeDriveModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_Orders_PickupPoints" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_Products_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="BikeDriveModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
