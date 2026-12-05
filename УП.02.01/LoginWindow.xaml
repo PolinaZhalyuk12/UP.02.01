@@ -1,0 +1,35 @@
+<Window x:Class="BikeDrive.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ВелосипедДрайв — Вход в систему"
+        Style="{StaticResource WindowStyle}"
+        Icon="Images/icon.ico"
+        Height="520" Width="440" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SecondBrush}" Padding="10">
+            <Image Source="Images/icon.png" Height="90" Stretch="Uniform"/>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="40,20,40,10" VerticalAlignment="Center">
+            <TextBlock Text="Вход в систему" FontSize="22" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Логин"/>
+            <TextBox x:Name="LoginBox" Margin="0,4,0,10"/>
+
+            <TextBlock Text="Пароль"/>
+            <PasswordBox x:Name="PasswordBox" Margin="0,4,0,15"/>
+
+            <Button x:Name="LoginButton" Content="Войти" Click="LoginButton_Click"
+                    Margin="0,0,0,8" IsDefault="True"/>
+            <Button x:Name="GuestButton" Content="Войти как гость" Click="GuestButton_Click"
+                    Background="{StaticResource SecondBrush}" Margin="0"/>
+        </StackPanel>
+    </Grid>
+</Window>
