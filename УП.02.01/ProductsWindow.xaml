@@ -1,0 +1,126 @@
+<Window x:Class="BikeDrive.ProductsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ВелосипедДрайв — Список товаров"
+        Style="{StaticResource WindowStyle}"
+        Icon="Images/icon.ico"
+        Height="720" Width="1050" MinWidth="900" MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- шапка: логотип, заголовок, ФИО в правом верхнем углу -->
+        <Border Grid.Row="0" Background="{StaticResource SecondBrush}" Padding="10,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Source="Images/icon.png" Height="55" Stretch="Uniform"/>
+                <TextBlock Grid.Column="1" Text="Товары" FontSize="24" FontWeight="Bold" Foreground="White"
+                           VerticalAlignment="Center" Margin="20,0,0,0"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserNameText" Foreground="White" FontSize="15"
+                               VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Button x:Name="LogoutButton" Content="Выйти" Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- панель поиска, сортировки и фильтра (только менеджер и администратор) -->
+        <Border x:Name="ToolsPanel" Grid.Row="1" Padding="10,8" BorderBrush="LightGray" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Поиск" Margin="4,0,0,0"/>
+                    <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged"
+                             ToolTip="Поиск по названию, категории, описанию, производителю, поставщику, артикулу"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Сортировка" Margin="4,0,0,0"/>
+                    <ComboBox x:Name="SortBox" SelectionChanged="Options_SelectionChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Скидка" Margin="4,0,0,0"/>
+                    <ComboBox x:Name="FilterBox" SelectionChanged="Options_SelectionChanged"/>
+                </StackPanel>
+
+                <Button x:Name="OrdersButton" Grid.Column="3" Content="Заказы" Click="OrdersButton_Click"
+                        VerticalAlignment="Bottom" Margin="10,4,4,4"/>
+                <Button x:Name="AddButton" Grid.Column="4" Content="Добавить товар" Click="AddButton_Click"
+                        VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+
+        <ListBox x:Name="ProductsList" Grid.Row="2" Margin="10" HorizontalContentAlignment="Stretch"
+                 BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 SelectionChanged="ProductsList_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{Binding RowBackground}" BorderBrush="Black" BorderThickness="1" Padding="6">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="140"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Background="White"
+                                    Height="130" Margin="0,0,8,0">
+                                <Image Source="{Binding PhotoImage}" Stretch="Uniform" Margin="3"/>
+                            </Border>
+
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Padding="8,4" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="15" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding DescriptionText}" TextWrapping="Wrap" MaxHeight="40"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding ManufacturerText}"/>
+                                    <TextBlock Text="{Binding SupplierText}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Цена: "/>
+                                        <TextBlock Text="{Binding OldPriceText}" Foreground="Red"
+                                                   TextDecorations="Strikethrough"
+                                                   Visibility="{Binding OldPriceVisibility}" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{Binding FinalPriceText}" Foreground="Black"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding UnitText}"/>
+                                    <TextBlock Text="{Binding StockText}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Background="White">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Действующая скидка" TextWrapping="Wrap"
+                                               TextAlignment="Center" Margin="4"/>
+                                    <TextBlock Text="{Binding DiscountText}" FontSize="22" FontWeight="Bold"
+                                               HorizontalAlignment="Center"/>
+                                    <Button Content="Удалить" Click="DeleteButton_Click" Tag="{Binding ProductId}"
+                                            Visibility="{Binding DeleteVisibility}" Margin="8,8,8,4"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock x:Name="CountText" Grid.Row="3" Margin="12,0,12,8" Foreground="Gray"/>
+    </Grid>
+</Window>
